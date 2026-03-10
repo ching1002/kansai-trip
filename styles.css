@@ -1,0 +1,366 @@
+/* =========================================================================
+   Vintage Artsy 旅遊網站樣式 (index.css / styles.css)
+   調色盤: 暖奶油色 (#F5F0E8), 深勃艮第紅 (#5E2028), 亞麻色 (#AA907D)
+   字體: Noto Serif TC (中文), Cormorant Garamond (英文標題)
+   ========================================================================= */
+
+:root {
+    --color-bg: #F5F0E8; /* 暖奶油底色 */
+    --color-text-main: #3C3633; /* 復古深灰褐 */
+    --color-accent: #5E2028; /* 深勃艮第紅 */
+    --color-linen: #AA907D; /* 亞麻色 */
+    --color-border: rgba(60, 54, 51, 0.2);
+    
+    --font-heading-en: 'Cormorant Garamond', serif;
+    --font-main: 'Noto Serif TC', serif;
+    --font-heading-zh: 'Noto Serif TC', serif;
+    
+    --transition-smooth: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    font-family: var(--font-main);
+    line-height: 1.8;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* ================== 顆粒噪音 (Film Grain) ================== */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05; /* 輕微透明度才不會干擾閱讀 */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ================== 導覽列 ================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    mix-blend-mode: difference; /* 讓導覽列在深淺圖上都能看到 */
+    color: #F5F0E8;
+}
+
+.nav-brand {
+    font-family: var(--font-heading-en);
+    font-size: 1.5rem;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+.nav-subtitle {
+    font-family: var(--font-heading-zh);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+/* ================== Hero 區塊 ================== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    overflow: hidden;
+}
+
+.hero-image-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 85vh;
+    overflow: hidden;
+    z-index: -1;
+    /* 邊緣柔化，更像實體相片 */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(30%) contrast(1.1) brightness(0.9);
+    transition: var(--transition-smooth);
+}
+
+/* 微互動：圖片載入時放大縮小 */
+.hero-image-wrapper:hover .hero-img {
+    transform: scale(1.05);
+    filter: sepia(0%) contrast(1.1) brightness(1);
+}
+
+.hero-content {
+    background: rgba(245, 240, 232, 0.85); /* 半透明奶油底色 */
+    backdrop-filter: blur(10px);
+    padding: 4rem;
+    text-align: center;
+    max-width: 600px;
+    border: 1px solid var(--color-border);
+    animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-tagline {
+    font-family: var(--font-heading-en);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.hero-title {
+    font-family: var(--font-heading-zh);
+    font-size: 3.5rem;
+    line-height: 1.2;
+    color: var(--color-text-main);
+    margin-bottom: 2rem;
+    letter-spacing: 4px;
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+    color: var(--color-text-main);
+    margin-bottom: 3rem;
+    opacity: 0.8;
+}
+
+.hero-details {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    font-family: var(--font-heading-en);
+    font-size: 1.1rem;
+    color: var(--color-accent);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 0;
+    margin-bottom: 3rem;
+}
+
+.scroll-down {
+    display: inline-block;
+    color: var(--color-text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    border-bottom: 1px solid var(--color-text-main);
+    padding-bottom: 5px;
+    transition: var(--transition-smooth);
+}
+
+.scroll-down:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+/* ================== 行程區 非對稱網格 ================== */
+.itinerary-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8rem 2rem;
+}
+
+.day-section {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 6rem;
+    align-items: center;
+    margin-bottom: 12rem;
+}
+
+/* 偶數天反向排版以製造非對稱感 */
+.day-section.reverse {
+    grid-template-columns: 7fr 5fr;
+}
+
+.day-section.reverse .day-content {
+    order: 2;
+}
+.day-section.reverse .day-image {
+    order: 1;
+}
+
+/* --- 文字內容區 --- */
+.day-content {
+    position: relative;
+}
+
+.day-label {
+    font-family: var(--font-heading-en);
+    font-size: 1.2rem;
+    color: var(--color-linen);
+    display: block;
+    margin-bottom: 1rem;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+.day-title {
+    font-size: 2.2rem;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+.day-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-main);
+    opacity: 0.7;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.day-text {
+    font-size: 1.05rem;
+    color: var(--color-text-main);
+    margin-bottom: 3rem;
+    text-align: justify;
+}
+
+.schedule {
+    border-left: 2px solid var(--color-border);
+    padding-left: 1.5rem;
+}
+
+.schedule-item {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    position: relative;
+}
+
+.schedule-item strong {
+    font-family: var(--font-heading-en);
+    font-size: 1.1rem;
+    color: var(--color-accent);
+}
+
+/* --- 圖片框 (底片相紙感) --- */
+.day-image {
+    position: relative;
+}
+
+.image-frame {
+    background: #fff; /* 寶麗來或厚紙邊框 */
+    padding: 1.5rem 1.5rem 4rem 1.5rem;
+    box-shadow: 5px 15px 40px rgba(0,0,0,0.08);
+    transform: rotate(-2deg);
+    transition: var(--transition-smooth);
+}
+
+.day-section.reverse .image-frame {
+    transform: rotate(1.5deg);
+}
+
+.image-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: sepia(40%) contrast(1.2) saturate(0.8);
+    transition: var(--transition-smooth);
+}
+
+/* 圖片微互動：滑鼠懸停變回彩色、角度拉平 */
+.image-frame:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 10px 20px 50px rgba(0,0,0,0.12);
+}
+
+.image-frame:hover img {
+    filter: sepia(0%) contrast(1.1) saturate(1.1);
+}
+
+.image-caption {
+    font-family: var(--font-heading-en);
+    font-style: italic;
+    text-align: center;
+    color: var(--color-linen);
+    margin-top: -2.5rem;
+    position: relative;
+    z-index: 2;
+    letter-spacing: 1px;
+}
+
+/* Portrait 格式修飾 */
+.image-frame.portrait {
+    padding: 1rem 1rem 3.5rem 1rem;
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+/* 結尾日 */
+.footer-day {
+    display: block;
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.footer-day .day-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ================== Scroll 進場動畫 (JS 控制) ================== */
+.fade-up {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1s ease-out, transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================== Footer ================== */
+.site-footer {
+    text-align: center;
+    padding: 4rem;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-heading-en);
+    font-style: italic;
+    color: var(--color-linen);
+    letter-spacing: 2px;
+}
+
+/* ================== RWD================== */
+@media (max-width: 900px) {
+    .day-section, .day-section.reverse {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .day-section.reverse .day-content { order: 1; }
+    .day-section.reverse .day-image { order: 2; }
+    
+    .hero-title { font-size: 2.5rem; }
+    .hero-content { padding: 2rem; }
+    .navbar { padding: 1.5rem 2rem; mix-blend-mode: normal; color: var(--color-text-main); }
+}
